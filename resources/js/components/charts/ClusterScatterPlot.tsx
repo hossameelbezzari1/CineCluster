@@ -51,14 +51,14 @@ export function ClusterScatterPlot({
 
   return (
     <div className="space-y-3">
-      <div className="relative overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/80">
+      <div className="relative overflow-hidden rounded-xl border border-border bg-surface/80">
         <svg
           viewBox={`0 0 ${width} ${height}`}
           className="w-full h-auto block select-none"
         >
           {/* Subtle grid */}
           {[0.25, 0.5, 0.75].map((t) => (
-            <g key={t} stroke="#27272a" strokeDasharray="3 4" strokeWidth="1">
+            <g key={t} stroke="var(--cc-border)" strokeDasharray="3 4" strokeWidth="1">
               <line
                 x1={pad}
                 x2={width - pad}
@@ -90,7 +90,7 @@ export function ClusterScatterPlot({
                 r={radius}
                 fill={getClusterColor(p.cluster_label)}
                 fillOpacity={isDimmed ? 0.14 : isHovered ? 1 : 0.85}
-                stroke={isHovered ? "#ffffff" : "#09090b"}
+                stroke={isHovered ? "var(--cc-foreground)" : "var(--cc-surface)"}
                 strokeWidth={isHovered ? 2 : 0.8}
                 className="cursor-pointer transition-all duration-150"
                 onMouseEnter={() => setHovered(p)}
@@ -105,7 +105,7 @@ export function ClusterScatterPlot({
             x={width / 2}
             y={height - 10}
             textAnchor="middle"
-            className="fill-zinc-500 text-[11px]"
+            className="fill-muted-foreground text-[11px]"
           >
             {mode === "tsne" ? "t-SNE Dimension 1" : "SVD Component 1"}
           </text>
@@ -114,7 +114,7 @@ export function ClusterScatterPlot({
             y={height / 2}
             textAnchor="middle"
             transform={`rotate(-90 14 ${height / 2})`}
-            className="fill-zinc-500 text-[11px]"
+            className="fill-muted-foreground text-[11px]"
           >
             {mode === "tsne" ? "t-SNE Dimension 2" : "SVD Component 2"}
           </text>
@@ -122,24 +122,24 @@ export function ClusterScatterPlot({
 
         {/* Floating Tooltip */}
         {hovered && (
-          <div className="pointer-events-none absolute top-3 right-3 max-w-xs rounded-lg border border-zinc-700 bg-zinc-900/95 p-3 shadow-xl">
+          <div className="pointer-events-none absolute top-3 right-3 max-w-xs rounded-lg border border-border bg-surface/95 p-3 shadow-xl">
             <div className="flex items-center gap-2">
               <span
                 className="h-2.5 w-2.5 rounded-full shrink-0"
                 style={{ backgroundColor: getClusterColor(hovered.cluster_label) }}
               />
-              <span className="text-xs font-semibold text-zinc-100 truncate">
+              <span className="text-xs font-semibold text-foreground truncate">
                 {hovered.title}
               </span>
             </div>
-            <p className="mt-1 text-[11px] text-zinc-400">
+            <p className="mt-1 text-[11px] text-secondary">
               {hovered.genres.join(" · ")}
             </p>
-            <div className="mt-2 flex items-center gap-3 text-[11px] text-zinc-300">
+            <div className="mt-2 flex items-center gap-3 text-[11px] text-secondary">
               <span>★ {hovered.avg_rating}</span>
               <span>{hovered.rating_count} notes</span>
               <span>{hovered.duration_min} min</span>
-              <span className="text-amber-400">
+              <span className="text-amber-700 dark:text-amber-400">
                 {hovered.cluster_label === -1 ? "Bruit" : `Cluster #${hovered.cluster_label}`}
               </span>
             </div>
@@ -153,8 +153,8 @@ export function ClusterScatterPlot({
           onClick={() => onSelectCluster?.(null)}
           className={`rounded-md px-2.5 py-1 text-xs font-medium border transition ${
             selectedCluster === null
-              ? "border-amber-500/50 bg-amber-500/15 text-amber-300"
-              : "border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-zinc-200"
+              ? "border-amber-500/50 bg-amber-500/15 text-amber-700 dark:text-amber-300"
+              : "border-border bg-surface text-secondary hover:text-foreground"
           }`}
         >
           Tous ({points.length})
@@ -168,8 +168,8 @@ export function ClusterScatterPlot({
               onClick={() => onSelectCluster?.(active ? null : cid)}
               className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium border transition ${
                 active
-                  ? "border-zinc-400 bg-zinc-800 text-white"
-                  : "border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700"
+                  ? "border-zinc-400 bg-muted text-foreground"
+                  : "border-border bg-surface text-secondary hover:border-border"
               }`}
             >
               <span
@@ -177,7 +177,7 @@ export function ClusterScatterPlot({
                 style={{ backgroundColor: getClusterColor(cid) }}
               />
               {cid === -1 ? "Bruit (-1)" : `Cluster #${cid}`}
-              <span className="text-zinc-500">({count})</span>
+              <span className="text-muted-foreground">({count})</span>
             </button>
           );
         })}

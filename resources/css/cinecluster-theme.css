@@ -1,0 +1,34 @@
+/* CineCluster semantic theme — Tailwind CSS v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+@theme inline {
+  --color-surface: var(--cc-surface);
+  --color-muted: var(--cc-muted);
+  --color-border: var(--cc-border);
+  --color-foreground: var(--cc-foreground);
+  --color-secondary: var(--cc-secondary);
+  --color-muted-foreground: var(--cc-muted-foreground);
+}
+:root {
+  color-scheme: light;
+  --cc-surface: #ffffff;
+  --cc-muted: #f1f5f9;
+  --cc-border: #dbe2ea;
+  --cc-foreground: #0f172a;
+  --cc-secondary: #334155;
+  --cc-muted-foreground: #64748b;
+}
+:root.dark {
+  color-scheme: dark;
+  --cc-surface: #18181b;
+  --cc-muted: #27272a;
+  --cc-border: #3f3f46;
+  --cc-foreground: #fafafa;
+  --cc-secondary: #d4d4d8;
+  --cc-muted-foreground: #a1a1aa;
+}
+@layer base {
+  body { color: var(--cc-foreground); }
+  button:not(:disabled), select:not(:disabled), input[type=checkbox], input[type=radio] { cursor: pointer; }
+  select option { background: var(--cc-surface); color: var(--cc-foreground); }
+  :focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
+}

@@ -26,7 +26,7 @@ export default function MovieShowPage() {
     <div className="space-y-6">
       <Link
         to="/movies"
-        className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-amber-400 transition"
+        className="inline-flex items-center gap-1.5 text-sm text-secondary hover:text-indigo-700 hover:dark:text-indigo-400 transition"
       >
         <ArrowLeft className="h-4 w-4" /> Retour au catalogue
       </Link>
@@ -34,10 +34,10 @@ export default function MovieShowPage() {
       <Card>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold text-white">{movie.clean_title}</h2>
-            <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-zinc-400">
-              <span className="inline-flex items-center gap-1.5 text-amber-400 font-semibold">
-                <Star className="h-4 w-4 fill-amber-400" /> {movie.avg_rating.toFixed(2)} / 5
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground">{movie.clean_title}</h2>
+            <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-secondary">
+              <span className="inline-flex items-center gap-1.5 text-indigo-700 dark:text-indigo-400 font-semibold">
+                <Star className="h-4 w-4 fill-indigo-700 dark:fill-indigo-400" /> {movie.avg_rating.toFixed(2)} / 5
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Users className="h-4 w-4" /> {movie.rating_count} notes
@@ -54,20 +54,20 @@ export default function MovieShowPage() {
           {movie.cluster_assignment && (
             <Link
               to={`/clustering/${movie.cluster_assignment.training_run_id}`}
-              className="rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-right hover:border-amber-500/40 transition"
+              className="rounded-xl border border-border bg-surface px-4 py-2.5 text-right hover:border-indigo-500/40 transition"
             >
               <div className="flex items-center justify-end gap-2">
                 <span
                   className="h-3 w-3 rounded-full"
                   style={{ backgroundColor: getClusterColor(movie.cluster_assignment.cluster_label) }}
                 />
-                <span className="text-sm font-semibold text-white">
+                <span className="text-sm font-semibold text-foreground">
                   {movie.cluster_assignment.cluster_label === -1
                     ? "Bruit (-1)"
                     : `Cluster #${movie.cluster_assignment.cluster_label}`}
                 </span>
               </div>
-              <p className="mt-0.5 text-[11px] text-zinc-400">
+              <p className="mt-0.5 text-[11px] text-secondary">
                 {movie.cluster_assignment.training_run_name}
               </p>
             </Link>
@@ -76,7 +76,7 @@ export default function MovieShowPage() {
 
         <div className="mt-5 flex flex-wrap gap-2">
           {movie.genres.map((g) => (
-            <Badge key={g} className="bg-amber-500/10 border-amber-500/30 text-amber-300">
+            <Badge key={g} className="bg-indigo-600/10 border-indigo-500/30 text-indigo-700 dark:text-indigo-300">
               {g}
             </Badge>
           ))}
@@ -84,11 +84,11 @@ export default function MovieShowPage() {
 
         {movie.tags && movie.tags.length > 0 && (
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <Tag className="h-3.5 w-3.5 text-zinc-500" />
+            <Tag className="h-3.5 w-3.5 text-muted-foreground" />
             {movie.tags.map((t) => (
               <span
                 key={t}
-                className="rounded-full bg-zinc-800 px-2.5 py-0.5 text-xs text-zinc-300"
+                className="rounded-full bg-muted px-2.5 py-0.5 text-xs text-secondary"
               >
                 #{t}
               </span>
@@ -100,8 +100,8 @@ export default function MovieShowPage() {
       {/* Neighbor Movies */}
       <Card>
         <div className="flex items-center gap-2 mb-4">
-          <Sparkles className="h-5 w-5 text-amber-400" />
-          <h3 className="text-base font-semibold text-white">
+          <Sparkles className="h-5 w-5 text-indigo-700 dark:text-indigo-400" />
+          <h3 className="text-base font-semibold text-foreground">
             Films voisins recommandés (similarité cosinus)
           </h3>
         </div>
@@ -110,17 +110,17 @@ export default function MovieShowPage() {
             <Link
               key={n.movie_id}
               to={`/movies/${n.movie_id}`}
-              className="rounded-lg border border-zinc-800 bg-zinc-950/70 p-3.5 hover:border-amber-500/40 transition"
+              className="rounded-lg border border-border bg-surface/70 p-3.5 hover:border-indigo-500/40 transition"
             >
               <div className="flex items-start justify-between gap-2">
-                <p className="text-sm font-semibold text-zinc-100">{n.title}</p>
-                <span className="shrink-0 rounded bg-emerald-500/15 px-2 py-0.5 text-xs font-mono text-emerald-400">
+                <p className="text-sm font-semibold text-foreground">{n.title}</p>
+                <span className="shrink-0 rounded bg-emerald-500/15 px-2 py-0.5 text-xs font-mono text-emerald-700 dark:text-emerald-400">
                   {n.similarity_pct}%
                 </span>
               </div>
-              <p className="mt-1 text-xs text-zinc-400">{n.genres.join(" · ")}</p>
-              <div className="mt-2 flex items-center justify-between text-xs text-zinc-500">
-                <span className="text-amber-400">★ {n.avg_rating}</span>
+              <p className="mt-1 text-xs text-secondary">{n.genres.join(" · ")}</p>
+              <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
+                <span className="text-indigo-700 dark:text-indigo-400">★ {n.avg_rating}</span>
                 <span>{n.same_cluster ? "Même cluster ✓" : `Cluster #${n.cluster_label}`}</span>
               </div>
             </Link>

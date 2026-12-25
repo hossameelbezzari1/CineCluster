@@ -50,11 +50,11 @@ export default function RecommendationsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-300 mb-2">
+        <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-600/10 px-3 py-1 text-xs font-medium text-indigo-700 dark:text-indigo-300 mb-2">
           <Sparkles className="h-3.5 w-3.5" /> ★ Défi Bonus — Recommandation par voisinage
         </div>
-        <h2 className="text-2xl font-bold text-white">Suggérer des films voisins à partir d'un titre</h2>
-        <p className="mt-1 text-sm text-zinc-400">
+        <h2 className="text-2xl font-semibold tracking-tight text-foreground">Suggérer des films voisins à partir d'un titre</h2>
+        <p className="mt-1 text-sm text-secondary">
           Recherchez un film pour découvrir ses plus proches voisins dans l'espace vectoriel multi-genres & caractéristiques.
         </p>
       </div>
@@ -62,18 +62,18 @@ export default function RecommendationsPage() {
       <Card className="space-y-4">
         <form onSubmit={handleSearch} className="flex flex-wrap gap-3">
           <div className="relative flex-1 min-w-[240px]">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-zinc-500" />
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Entrez un titre (ex: Inception, Spirited Away, Pulp Fiction)..."
-              className="w-full rounded-lg border border-zinc-800 bg-zinc-950 pl-9 pr-3 py-2 text-sm text-zinc-100 focus:border-amber-500 focus:outline-none"
+              className="w-full rounded-lg border border-border bg-surface pl-9 pr-3 py-2 text-sm text-foreground focus:border-indigo-500 focus:outline-none"
             />
           </div>
           <select
             value={topK}
             onChange={(e) => setTopK(parseInt(e.target.value, 10))}
-            className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-200"
+            className="rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground"
           >
             <option value={6}>Top 6 voisins</option>
             <option value={8}>Top 8 voisins</option>
@@ -81,14 +81,14 @@ export default function RecommendationsPage() {
           </select>
           <button
             type="submit"
-            className="rounded-lg bg-amber-500 px-5 py-2 text-sm font-semibold text-zinc-950 hover:bg-amber-400 transition"
+            className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-500 transition"
           >
             Rechercher
           </button>
         </form>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs text-zinc-500">Essayer :</span>
+          <span className="text-xs text-muted-foreground">Essayer :</span>
           {QUICK_PICKS.map((title) => (
             <button
               key={title}
@@ -96,7 +96,7 @@ export default function RecommendationsPage() {
                 setInput(title);
                 setQuery(title);
               }}
-              className="rounded-full border border-zinc-800 bg-zinc-950 px-3 py-1 text-xs text-zinc-300 hover:border-amber-500/40 hover:text-amber-300 transition"
+              className="rounded-full border border-border bg-surface px-3 py-1 text-xs text-secondary hover:border-indigo-500/40 hover:text-indigo-700 hover:dark:text-indigo-300 transition"
             >
               {title}
             </button>
@@ -107,35 +107,35 @@ export default function RecommendationsPage() {
       {loading ? (
         <LoadingState message="Calcul de la similarité cosinus..." />
       ) : !data?.target ? (
-        <Card className="text-center text-sm text-zinc-400 py-10">
+        <Card className="text-center text-sm text-secondary py-10">
           {data?.message || "Aucun film trouvé pour ce titre."}
         </Card>
       ) : (
         <>
           {/* Selected Movie */}
-          <Card className="border-amber-500/30 bg-amber-500/5">
+          <Card className="border-indigo-500/30 bg-indigo-600/5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <p className="text-xs uppercase tracking-wider text-amber-400 font-semibold">
+                <p className="text-xs uppercase tracking-wider text-indigo-700 dark:text-indigo-400 font-semibold">
                   Film de référence
                 </p>
                 <Link
                   to={`/movies/${data.target.movie_id}`}
-                  className="text-xl font-bold text-white hover:text-amber-300 transition"
+                  className="text-xl font-bold text-foreground hover:text-indigo-700 hover:dark:text-indigo-300 transition"
                 >
                   {data.target.title}
                 </Link>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {data.target.genres.map((g) => (
-                    <Badge key={g} className="bg-amber-500/15 border-amber-500/30 text-amber-200">
+                    <Badge key={g} className="bg-indigo-600/15 border-indigo-500/30 text-indigo-700 dark:text-indigo-200">
                       {g}
                     </Badge>
                   ))}
                 </div>
               </div>
-              <div className="text-right text-sm text-zinc-300 space-y-1">
-                <p className="text-amber-400 font-semibold">★ {data.target.avg_rating} ({data.target.rating_count} notes)</p>
-                <p className="text-xs text-zinc-400">
+              <div className="text-right text-sm text-secondary space-y-1">
+                <p className="text-indigo-700 dark:text-indigo-400 font-semibold">★ {data.target.avg_rating} ({data.target.rating_count} notes)</p>
+                <p className="text-xs text-secondary">
                   {data.target.duration_min} min ·{" "}
                   {data.target.cluster_label !== null
                     ? `Cluster #${data.target.cluster_label}`
@@ -151,16 +151,16 @@ export default function RecommendationsPage() {
               <Link
                 key={n.movie_id}
                 to={`/movies/${n.movie_id}`}
-                className="group rounded-xl border border-zinc-800 bg-zinc-900/75 p-4 flex flex-col justify-between hover:border-amber-500/40 transition"
+                className="group rounded-xl border border-border bg-surface/75 p-4 flex flex-col justify-between hover:border-indigo-500/40 transition"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-xs font-mono text-zinc-500">#{idx + 1}</span>
-                    <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-xs font-mono font-semibold text-emerald-400">
+                    <span className="text-xs font-mono text-muted-foreground">#{idx + 1}</span>
+                    <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400">
                       {n.similarity_pct}% similaire
                     </span>
                   </div>
-                  <h4 className="font-semibold text-zinc-100 group-hover:text-amber-300 transition line-clamp-2">
+                  <h4 className="font-semibold text-foreground group-hover:text-indigo-700 group-hover:dark:text-indigo-300 transition line-clamp-2">
                     {n.title}
                   </h4>
                   <div className="mt-2.5 flex flex-wrap gap-1">
@@ -171,8 +171,8 @@ export default function RecommendationsPage() {
                           key={g}
                           className={`rounded px-1.5 py-0.5 text-[11px] ${
                             shared
-                              ? "bg-amber-500/20 text-amber-300"
-                              : "bg-zinc-800 text-zinc-400"
+                              ? "bg-indigo-600/20 text-indigo-700 dark:text-indigo-300"
+                              : "bg-muted text-secondary"
                           }`}
                         >
                           {g}
@@ -182,16 +182,16 @@ export default function RecommendationsPage() {
                   </div>
                 </div>
 
-                <div className="mt-4 pt-2.5 border-t border-zinc-800 flex items-center justify-between text-xs">
-                  <span className="inline-flex items-center gap-1 text-amber-400">
-                    <Star className="h-3.5 w-3.5 fill-amber-400" /> {n.avg_rating}
+                <div className="mt-4 pt-2.5 border-t border-border flex items-center justify-between text-xs">
+                  <span className="inline-flex items-center gap-1 text-indigo-700 dark:text-indigo-400">
+                    <Star className="h-3.5 w-3.5 fill-indigo-700 dark:fill-indigo-400" /> {n.avg_rating}
                   </span>
                   {n.same_cluster ? (
-                    <span className="inline-flex items-center gap-1 text-emerald-400">
+                    <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
                       <CheckCircle2 className="h-3.5 w-3.5" /> Même cluster
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-zinc-400">
+                    <span className="inline-flex items-center gap-1 text-secondary">
                       <span
                         className="h-2 w-2 rounded-full"
                         style={{ backgroundColor: getClusterColor(n.cluster_label) }}

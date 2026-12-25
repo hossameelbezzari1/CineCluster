@@ -38,18 +38,18 @@ export default function PreprocessingPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-white">Prétraitement & Encodage Multi-Genres</h2>
-        <p className="mt-1 text-sm text-zinc-400">
+        <h2 className="text-2xl font-semibold tracking-tight text-foreground">Prétraitement & Encodage Multi-Genres</h2>
+        <p className="mt-1 text-sm text-secondary">
           Nettoyage, encodage multi-label des genres (MultiLabelBinarizer) et standardisation (StandardScaler).
         </p>
       </div>
 
       {/* Interactive Weights */}
-      <Card className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <Card className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label className="flex justify-between text-xs font-medium text-zinc-300 mb-2">
+          <label className="flex justify-between text-xs font-medium text-secondary mb-2">
             <span>Poids des genres encodés (MultiLabelBinarizer)</span>
-            <span className="font-mono text-amber-400">{genreWeight.toFixed(1)}x</span>
+            <span className="font-mono text-indigo-700 dark:text-indigo-400">{genreWeight.toFixed(1)}x</span>
           </label>
           <input
             type="range"
@@ -58,13 +58,13 @@ export default function PreprocessingPage() {
             step="0.1"
             value={genreWeight}
             onChange={(e) => setGenreWeight(parseFloat(e.target.value))}
-            className="w-full accent-amber-500"
+            className="w-full accent-indigo-500"
           />
         </div>
         <div>
-          <label className="flex justify-between text-xs font-medium text-zinc-300 mb-2">
+          <label className="flex justify-between text-xs font-medium text-secondary mb-2">
             <span>Poids des variables numériques (Note, Popularité, Durée, Année)</span>
-            <span className="font-mono text-sky-400">{numericWeight.toFixed(1)}x</span>
+            <span className="font-mono text-sky-700 dark:text-sky-400">{numericWeight.toFixed(1)}x</span>
           </label>
           <input
             type="range"
@@ -105,9 +105,9 @@ export default function PreprocessingPage() {
             />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <Card>
-              <h3 className="text-base font-semibold text-white mb-4">
+              <h3 className="text-base font-semibold text-foreground mb-4">
                 Distribution des genres encodés
               </h3>
               <HorizontalBarChart
@@ -120,20 +120,20 @@ export default function PreprocessingPage() {
             </Card>
 
             <Card>
-              <h3 className="text-base font-semibold text-white mb-4">
+              <h3 className="text-base font-semibold text-foreground mb-4">
                 Statistiques des variables numériques
               </h3>
               <div className="space-y-3">
                 {Object.entries(data.numeric_summary).map(([key, stats]) => (
                   <div
                     key={key}
-                    className="rounded-lg border border-zinc-800 bg-zinc-950/70 p-3 flex items-center justify-between"
+                    className="rounded-lg border border-border bg-surface/70 p-3 flex items-center justify-between"
                   >
-                    <span className="font-mono text-xs text-amber-300">{key}</span>
-                    <div className="flex gap-4 text-xs text-zinc-300">
+                    <span className="font-mono text-xs text-indigo-700 dark:text-indigo-300">{key}</span>
+                    <div className="flex gap-4 text-xs text-secondary">
                       <span>moy: <strong>{stats.mean}</strong></span>
                       <span>σ: <strong>{stats.std}</strong></span>
-                      <span className="text-zinc-500">[{stats.min} .. {stats.max}]</span>
+                      <span className="text-muted-foreground">[{stats.min} .. {stats.max}]</span>
                     </div>
                   </div>
                 ))}
@@ -142,12 +142,12 @@ export default function PreprocessingPage() {
           </div>
 
           <Card>
-            <h3 className="text-base font-semibold text-white mb-4">
+            <h3 className="text-base font-semibold text-foreground mb-4">
               Aperçu des vecteurs encodés
             </h3>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-zinc-800 text-zinc-400">
+                <thead className="border-b border-border text-secondary">
                   <tr>
                     <th className="py-2 pr-4">Film</th>
                     <th className="py-2 pr-4">Genres encodés (1)</th>
@@ -157,10 +157,10 @@ export default function PreprocessingPage() {
                     <th className="py-2">Année</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-800/60">
+                <tbody className="divide-y divide-border/60">
                   {data.sample_rows.map((r) => (
                     <tr key={r.movie_id}>
-                      <td className="py-2.5 pr-4 font-medium text-zinc-100">{r.title}</td>
+                      <td className="py-2.5 pr-4 font-medium text-foreground">{r.title}</td>
                       <td className="py-2.5 pr-4">
                         <div className="flex flex-wrap gap-1">
                           {r.active_genres.map((g) => (
@@ -168,10 +168,10 @@ export default function PreprocessingPage() {
                           ))}
                         </div>
                       </td>
-                      <td className="py-2.5 pr-4 text-amber-400">★ {r.avg_rating}</td>
-                      <td className="py-2.5 pr-4 text-zinc-300">{r.rating_count}</td>
-                      <td className="py-2.5 pr-4 text-zinc-300">{r.duration_min}m</td>
-                      <td className="py-2.5 text-zinc-400">{r.release_year}</td>
+                      <td className="py-2.5 pr-4 text-indigo-700 dark:text-indigo-400">★ {r.avg_rating}</td>
+                      <td className="py-2.5 pr-4 text-secondary">{r.rating_count}</td>
+                      <td className="py-2.5 pr-4 text-secondary">{r.duration_min}m</td>
+                      <td className="py-2.5 text-secondary">{r.release_year}</td>
                     </tr>
                   ))}
                 </tbody>

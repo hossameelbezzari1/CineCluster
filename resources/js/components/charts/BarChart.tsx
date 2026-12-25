@@ -24,14 +24,14 @@ export function HorizontalBarChart({
         return (
           <div key={item.label} className="space-y-1">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-zinc-200">{item.label}</span>
-              <span className="text-zinc-400">
+              <span className="font-medium text-foreground">{item.label}</span>
+              <span className="text-secondary">
                 {item.value}
                 {unit}
                 {item.sublabel ? ` (${item.sublabel})` : ""}
               </span>
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-800">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
               <div
                 className="h-full rounded-full transition-all duration-300"
                 style={{

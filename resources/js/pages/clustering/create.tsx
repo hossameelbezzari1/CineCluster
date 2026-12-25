@@ -44,27 +44,27 @@ export default function ClusteringCreatePage() {
     <div className="space-y-6 max-w-2xl">
       <Link
         to="/clustering"
-        className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-amber-400"
+        className="inline-flex items-center gap-1.5 text-sm text-secondary hover:text-indigo-700 hover:dark:text-indigo-400"
       >
         <ArrowLeft className="h-4 w-4" /> Retour aux modèles
       </Link>
 
       <div>
-        <h2 className="text-2xl font-bold text-white">Entraîner un modèle de clustering</h2>
-        <p className="mt-1 text-sm text-zinc-400">
+        <h2 className="text-2xl font-semibold tracking-tight text-foreground">Entraîner un modèle de clustering</h2>
+        <p className="mt-1 text-sm text-secondary">
           Choisissez K-Means, Agglomératif ou DBSCAN et ajustez les hyperparamètres.
         </p>
       </div>
 
       {error && (
-        <Card className="border-rose-500/40 text-rose-300 text-sm">{error}</Card>
+        <Card className="border-rose-500/40 text-rose-700 dark:text-rose-300 text-sm">{error}</Card>
       )}
 
       <Card>
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Algorithm Picker */}
           <div>
-            <label className="block text-xs font-medium text-zinc-400 mb-2">Algorithme</label>
+            <label className="block text-xs font-medium text-secondary mb-2">Algorithme</label>
             <div className="grid grid-cols-3 gap-3">
               {(
                 [
@@ -79,24 +79,24 @@ export default function ClusteringCreatePage() {
                   onClick={() => setAlgorithm(opt.id)}
                   className={`rounded-lg border p-3 text-left transition ${
                     algorithm === opt.id
-                      ? "border-amber-500 bg-amber-500/15 text-amber-200"
-                      : "border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-zinc-700"
+                      ? "border-indigo-500 bg-indigo-600/15 text-indigo-700 dark:text-indigo-200"
+                      : "border-border bg-surface text-secondary hover:border-border"
                   }`}
                 >
                   <p className="text-sm font-semibold">{opt.label}</p>
-                  <p className="text-[11px] text-zinc-400 mt-0.5">{opt.desc}</p>
+                  <p className="text-[11px] text-secondary mt-0.5">{opt.desc}</p>
                 </button>
               ))}
             </div>
           </div>
 
           <div>
-            <label className="block text-xs text-zinc-400 mb-1">Nom de l'expérience (optionnel)</label>
+            <label className="block text-xs text-secondary mb-1">Nom de l'expérience (optionnel)</label>
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={`Ex: ${algorithm.toUpperCase()} — Exploration`}
-              className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100"
+              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground"
             />
           </div>
 
@@ -104,9 +104,9 @@ export default function ClusteringCreatePage() {
           {algorithm !== "dbscan" ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="flex justify-between text-xs text-zinc-300 mb-1">
+                <label className="flex justify-between text-xs text-secondary mb-1">
                   <span>Nombre de clusters (k)</span>
-                  <span className="font-mono text-amber-400">{nClusters}</span>
+                  <span className="font-mono text-indigo-700 dark:text-indigo-400">{nClusters}</span>
                 </label>
                 <input
                   type="range"
@@ -114,17 +114,17 @@ export default function ClusteringCreatePage() {
                   max="12"
                   value={nClusters}
                   onChange={(e) => setNClusters(parseInt(e.target.value, 10))}
-                  className="w-full accent-amber-500"
+                  className="w-full accent-indigo-500"
                 />
               </div>
 
               {algorithm === "agglomerative" && (
                 <div>
-                  <label className="block text-xs text-zinc-300 mb-1">Linkage</label>
+                  <label className="block text-xs text-secondary mb-1">Linkage</label>
                   <select
                     value={linkage}
                     onChange={(e) => setLinkage(e.target.value as "ward" | "complete" | "average")}
-                    className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100"
+                    className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground"
                   >
                     <option value="ward">ward</option>
                     <option value="complete">complete</option>
@@ -136,9 +136,9 @@ export default function ClusteringCreatePage() {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="flex justify-between text-xs text-zinc-300 mb-1">
+                <label className="flex justify-between text-xs text-secondary mb-1">
                   <span>Rayon (eps)</span>
-                  <span className="font-mono text-amber-400">{eps.toFixed(2)}</span>
+                  <span className="font-mono text-indigo-700 dark:text-indigo-400">{eps.toFixed(2)}</span>
                 </label>
                 <input
                   type="range"
@@ -147,13 +147,13 @@ export default function ClusteringCreatePage() {
                   step="0.05"
                   value={eps}
                   onChange={(e) => setEps(parseFloat(e.target.value))}
-                  className="w-full accent-amber-500"
+                  className="w-full accent-indigo-500"
                 />
               </div>
               <div>
-                <label className="flex justify-between text-xs text-zinc-300 mb-1">
+                <label className="flex justify-between text-xs text-secondary mb-1">
                   <span>Min Samples</span>
-                  <span className="font-mono text-sky-400">{minSamples}</span>
+                  <span className="font-mono text-sky-700 dark:text-sky-400">{minSamples}</span>
                 </label>
                 <input
                   type="range"
@@ -168,11 +168,11 @@ export default function ClusteringCreatePage() {
           )}
 
           {/* Shared Pipeline Settings */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-zinc-800 pt-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-border pt-4">
             <div>
-              <label className="flex justify-between text-xs text-zinc-300 mb-1">
+              <label className="flex justify-between text-xs text-secondary mb-1">
                 <span>Composantes SVD</span>
-                <span className="font-mono text-zinc-200">{svdComponents}</span>
+                <span className="font-mono text-foreground">{svdComponents}</span>
               </label>
               <input
                 type="range"
@@ -180,13 +180,13 @@ export default function ClusteringCreatePage() {
                 max="18"
                 value={svdComponents}
                 onChange={(e) => setSvdComponents(parseInt(e.target.value, 10))}
-                className="w-full accent-amber-500"
+                className="w-full accent-indigo-500"
               />
             </div>
             <div>
-              <label className="flex justify-between text-xs text-zinc-300 mb-1">
+              <label className="flex justify-between text-xs text-secondary mb-1">
                 <span>Poids des genres</span>
-                <span className="font-mono text-zinc-200">{genreWeight.toFixed(1)}x</span>
+                <span className="font-mono text-foreground">{genreWeight.toFixed(1)}x</span>
               </label>
               <input
                 type="range"
@@ -195,14 +195,14 @@ export default function ClusteringCreatePage() {
                 step="0.1"
                 value={genreWeight}
                 onChange={(e) => setGenreWeight(parseFloat(e.target.value))}
-                className="w-full accent-amber-500"
+                className="w-full accent-indigo-500"
               />
             </div>
           </div>
 
           <button
             disabled={loading}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-amber-500 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-amber-400 disabled:opacity-50 transition"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-50 transition"
           >
             <Play className="h-4 w-4" />
             {loading ? "Entraînement SVD + t-SNE + Clustering..." : "Lancer l'entraînement"}
