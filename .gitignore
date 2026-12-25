@@ -1,0 +1,86 @@
+# ==========================================
+# Python
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ==========================================
+# Node / React / Vite
+# ==========================================
+node_modules/
+public/build/
+dist/
+*.tsbuildinfo
+npm-debug.log*
+
+# ==========================================
+# Database
+# ==========================================
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# ==========================================
+# Storage
+# ==========================================
+storage/app/processed/*
+storage/app/models/*
+storage/app/exports/*
+storage/logs/*
+storage/cache/*
+
+# Preserve folder structure
+!storage/app/processed/.gitkeep
+!storage/app/models/.gitkeep
+!storage/app/exports/.gitkeep
+!storage/logs/.gitkeep
+!storage/cache/.gitkeep
+
+# ==========================================
+# Machine Learning
+# ==========================================
+*.joblib
+*.pkl
+*.pickle
+
+# ==========================================
+# Jupyter Notebook
+# ==========================================
+.ipynb_checkpoints/
+
+# ==========================================
+# Environment & Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# IDE / Editors
+# ==========================================
+.idea/
+.vscode/
+
+# ==========================================
+# Operating System
+# ==========================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==========================================
+# Logs
+# ==========================================
+*.log

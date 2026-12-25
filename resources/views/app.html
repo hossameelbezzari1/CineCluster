@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MovieCluster — ML26-B18 | Regroupement de films</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23f59e0b'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-size='18' font-family='sans-serif' font-weight='bold' fill='%2309090b'>M</text></svg>" />
+  {% if assets and assets.prod %}
+    {% for css_file in assets.css %}
+      <link rel="stylesheet" href="{{ css_file }}" />
+    {% endfor %}
+  {% endif %}
+</head>
+<body class="bg-zinc-950 text-zinc-100 antialiased selection:bg-amber-500/30 selection:text-amber-200">
+  <div id="root"></div>
+  {% if assets and assets.prod and assets.js %}
+    <script type="module" src="{{ assets.js }}"></script>
+  {% else %}
+    <script type="module" src="http://localhost:5173/@vite/client"></script>
+    <script type="module" src="http://localhost:5173/resources/js/app.tsx"></script>
+  {% endif %}
+</body>
+</html>
