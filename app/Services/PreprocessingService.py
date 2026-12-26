@@ -95,6 +95,24 @@ class PreprocessingService:
                 "max": round(float(df[col].max()), 2),
             }
 
+        scaled_numeric_cols = [c for c in ["avg_rating", "log_popularity", "release_year", "duration_min", "rating_std"] if c in out_df.columns]
+        scaled_numeric_summary = {}
+        for col in scaled_numeric_cols:
+            scaled_numeric_summary[col] = {
+                "mean": round(float(out_df[col].mean()), 2),
+                "std": round(float(out_df[col].std(ddof=0)), 2),
+                "min": round(float(out_df[col].min()), 2),
+                "max": round(float(out_df[col].max()), 2),
+            }
+
+        n_genre_cols = len(genre_classes)
+        genre_var = float(np.var(X[:, :n_genre_cols], axis=0).sum()) if n_genre_cols > 0 else 0.0
+        numeric_var = float(np.var(X[:, n_genre_cols:], axis=0).sum()) if X.shape[1] > n_genre_cols else 0.0
+        total_var = genre_var + numeric_var
+        genre_var_share = round((genre_var / total_var) * 100, 1) if total_var > 0 else 0.0
+        numeric_var_share = round((numeric_var / total_var) * 100, 1) if total_var > 0 else 0.0
+        avg_vector_norm = round(float(np.linalg.norm(X, axis=1).mean()), 2)
+
         sample_encoded = []
         for idx in range(min(8, len(df))):
             row = df.iloc[idx]
@@ -104,10 +122,16 @@ class PreprocessingService:
                 "title": str(row["title"]),
                 "active_genres": active_genres,
                 "genre_vector_sum": len(active_genres),
+                "genre_weighted_sum": round(len(active_genres) * genre_weight, 2),
+                "vector_norm": round(float(np.linalg.norm(X[idx])), 2),
                 "avg_rating": round(float(row["avg_rating"]), 2),
                 "rating_count": int(row["rating_count"]),
                 "duration_min": int(row["duration_min"]),
                 "release_year": int(row["release_year"]),
+                "scaled_avg_rating": round(float(out_df.iloc[idx]["avg_rating"]), 2) if "avg_rating" in out_df.columns else 0.0,
+                "scaled_popularity": round(float(out_df.iloc[idx]["log_popularity"]), 2) if "log_popularity" in out_df.columns else 0.0,
+                "scaled_duration": round(float(out_df.iloc[idx]["duration_min"]), 2) if "duration_min" in out_df.columns else 0.0,
+                "scaled_year": round(float(out_df.iloc[idx]["release_year"]), 2) if "release_year" in out_df.columns else 0.0,
             })
 
         return {
@@ -117,9 +141,16 @@ class PreprocessingService:
             "n_genres": len(genre_classes),
             "genre_weight": genre_weight,
             "numeric_weight": numeric_weight,
+            "weight_impact": {
+                "genre_variance_share": genre_var_share,
+                "numeric_variance_share": numeric_var_share,
+                "avg_vector_norm": avg_vector_norm,
+                "genre_active_value": round(genre_weight, 2),
+            },
             "feature_names": feature_names,
             "genre_distribution": genre_counts,
             "numeric_summary": numeric_summary,
+            "scaled_numeric_summary": scaled_numeric_summary,
             "sample_rows": sample_encoded,
             "snapshot_path": str(processed_path),
         }
