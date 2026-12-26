@@ -1,5 +1,4 @@
 import json
-from pathlib import Path
 from fastapi import APIRouter, Request
 from fastapi.templating import Jinja2Templates
 
@@ -39,61 +38,36 @@ def _render_spa(request: Request):
     )
 
 
-@router.get("/")
-def dashboard(request: Request):
-    return _render_spa(request)
+SPA_ROUTES = [
+    "/",
+    "/browse",
+    "/search",
+    "/movies",
+    "/movies/{movie_id}",
+    "/collections",
+    "/collections/{cluster_id}",
+    "/recommendations",
+    "/my-list",
+    "/favorites",
+    "/history",
+    "/ratings",
+    "/profile",
+    "/settings",
+    "/login",
+    "/register",
+    "/forgot-password",
+    "/reset-password",
+    "/datasets",
+    "/datasets/create",
+    "/preprocessing",
+    "/reduction",
+    "/clustering",
+    "/clustering/create",
+    "/clustering/{run_id}",
+    "/evaluation",
+    "/admin",
+    "/admin/{full_path:path}",
+]
 
-
-@router.get("/movies")
-def movies(request: Request):
-    return _render_spa(request)
-
-
-@router.get("/movies/{movie_id}")
-def movie_show(request: Request, movie_id: int):
-    return _render_spa(request)
-
-
-@router.get("/datasets")
-def datasets(request: Request):
-    return _render_spa(request)
-
-
-@router.get("/datasets/create")
-def datasets_create(request: Request):
-    return _render_spa(request)
-
-
-@router.get("/preprocessing")
-def preprocessing(request: Request):
-    return _render_spa(request)
-
-
-@router.get("/reduction")
-def reduction(request: Request):
-    return _render_spa(request)
-
-
-@router.get("/clustering")
-def clustering(request: Request):
-    return _render_spa(request)
-
-
-@router.get("/clustering/create")
-def clustering_create(request: Request):
-    return _render_spa(request)
-
-
-@router.get("/clustering/{run_id}")
-def clustering_show(request: Request, run_id: int):
-    return _render_spa(request)
-
-
-@router.get("/evaluation")
-def evaluation(request: Request):
-    return _render_spa(request)
-
-
-@router.get("/recommendations")
-def recommendations(request: Request):
-    return _render_spa(request)
+for _path in SPA_ROUTES:
+    router.add_api_route(_path, _render_spa, methods=["GET"])

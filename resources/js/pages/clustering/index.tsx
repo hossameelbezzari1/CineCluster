@@ -24,7 +24,7 @@ export default function ClusteringIndexPage() {
           </p>
         </div>
         <Link
-          to="/clustering/create"
+          to="/admin/clustering/create"
           className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 transition"
         >
           <Plus className="h-4 w-4" /> Entraîner un modèle
@@ -69,7 +69,7 @@ export default function ClusteringIndexPage() {
 
               <div className="mt-4 pt-3 border-t border-border flex items-center justify-between">
                 <Link
-                  to={`/clustering/${run.id}`}
+                  to={`/admin/clustering/${run.id}`}
                   className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-700 dark:text-indigo-400 hover:text-indigo-700 hover:dark:text-indigo-300"
                 >
                   <Eye className="h-3.5 w-3.5" /> Explorer les familles

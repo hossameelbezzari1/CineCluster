@@ -18,7 +18,7 @@ export default function DatasetsCreatePage() {
     setMessage(null);
     try {
       await apiPost("/datasets/import", { name, source, reseed_default: reseed });
-      navigate("/datasets");
+      navigate("/admin/datasets");
     } catch (err) {
       setMessage(err instanceof Error ? err.message : "Erreur d'import");
     } finally {
@@ -37,7 +37,7 @@ export default function DatasetsCreatePage() {
         body: formData,
       });
       if (!res.ok) throw new Error(await res.text());
-      navigate("/datasets");
+      navigate("/admin/datasets");
     } catch (err) {
       setMessage(err instanceof Error ? err.message : "Erreur d'upload");
     } finally {
@@ -48,7 +48,7 @@ export default function DatasetsCreatePage() {
   return (
     <div className="space-y-6 max-w-3xl">
       <Link
-        to="/datasets"
+        to="/admin/datasets"
         className="inline-flex items-center gap-1.5 text-sm text-secondary hover:text-indigo-700 hover:dark:text-indigo-400"
       >
         <ArrowLeft className="h-4 w-4" /> Retour aux datasets

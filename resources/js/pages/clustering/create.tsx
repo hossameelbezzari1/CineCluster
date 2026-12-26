@@ -32,7 +32,7 @@ export default function ClusteringCreatePage() {
         svd_components: svdComponents,
         genre_weight: genreWeight,
       });
-      navigate(`/clustering/${res.run.id}`);
+      navigate(`/admin/clustering/${res.run.id}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Échec de l'entraînement");
     } finally {
@@ -43,7 +43,7 @@ export default function ClusteringCreatePage() {
   return (
     <div className="space-y-6 max-w-2xl">
       <Link
-        to="/clustering"
+        to="/admin/clustering"
         className="inline-flex items-center gap-1.5 text-sm text-secondary hover:text-indigo-700 hover:dark:text-indigo-400"
       >
         <ArrowLeft className="h-4 w-4" /> Retour aux modèles

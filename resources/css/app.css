@@ -1,3 +1,4 @@
 @import "./cinecluster-theme.css";
+@import "./discover-theme.css";
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));

@@ -1,0 +1,26 @@
+:root {
+  --discover-bg: #0b0b0f;
+  --discover-surface: #141419;
+  --discover-elevated: #1c1c24;
+  --discover-primary: #e50914;
+  --discover-primary-hover: #c11119;
+  --discover-text: #ffffff;
+  --discover-text-secondary: #a1a1aa;
+  --discover-border: #27272a;
+  --discover-success: #22c55e;
+}
+
+.discover-shell {
+  background-color: var(--discover-bg);
+  color: var(--discover-text);
+  min-height: 100dvh;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

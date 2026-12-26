@@ -11,6 +11,11 @@ export function useFetch<T>(
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
+    if (!path) {
+      setData(null);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     setError(null);
     try {

@@ -31,7 +31,7 @@ export default function ClusteringShowPage() {
   return (
     <div className="space-y-6">
       <Link
-        to="/clustering"
+        to="/admin/clustering"
         className="inline-flex items-center gap-1.5 text-sm text-secondary hover:text-indigo-700 hover:dark:text-indigo-400"
       >
         <ArrowLeft className="h-4 w-4" /> Retour aux modèles

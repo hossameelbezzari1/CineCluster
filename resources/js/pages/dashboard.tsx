@@ -51,13 +51,13 @@ export default function DashboardPage() {
         </div>
         <div className="flex items-center gap-3">
           <Link
-            to="/recommendations"
+            to="/admin/recommendations"
             className="inline-flex items-center gap-2 rounded-lg border border-indigo-500/40 bg-indigo-600/15 px-4 py-2 text-sm font-medium text-indigo-700 dark:text-indigo-300 hover:bg-indigo-600/25 transition"
           >
             <Sparkles className="h-4 w-4" /> Films voisins
           </Link>
           <Link
-            to="/clustering/create"
+            to="/admin/clustering/create"
             className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 transition"
           >
             Nouvel entraînement <ArrowRight className="h-4 w-4" />
@@ -144,7 +144,7 @@ export default function DashboardPage() {
           <div>
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-base font-semibold text-foreground">Modèles récents</h3>
-              <Link to="/clustering" className="text-xs text-indigo-700 dark:text-indigo-400 hover:underline">
+              <Link to="/admin/clustering" className="text-xs text-indigo-700 dark:text-indigo-400 hover:underline">
                 Voir tout
               </Link>
             </div>
@@ -152,7 +152,7 @@ export default function DashboardPage() {
               {data.recent_runs.map((run) => (
                 <Link
                   key={run.id}
-                  to={`/clustering/${run.id}`}
+                  to={`/admin/clustering/${run.id}`}
                   className="block rounded-lg border border-border bg-surface/70 p-3 hover:border-indigo-500/40 transition"
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -178,7 +178,7 @@ export default function DashboardPage() {
           </div>
 
           <Link
-            to="/evaluation"
+            to="/admin/evaluation"
             className="mt-4 inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface py-2 text-xs font-medium text-secondary hover:border-indigo-500/40 hover:text-indigo-700 hover:dark:text-indigo-300 transition"
           >
             Comparer les modèles (Silhouette & Elbow) <ArrowRight className="h-3.5 w-3.5" />

@@ -49,7 +49,7 @@ export default function EvaluationPage() {
               </p>
             </div>
             <Link
-              to={`/clustering/${data.best_run.id}`}
+              to={`/admin/clustering/${data.best_run.id}`}
               className="rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-400"
             >
               Inspecter
@@ -80,7 +80,7 @@ export default function EvaluationPage() {
                 <tr key={run.id} className="hover:bg-muted/40">
                   <td className="py-2.5 pr-4">
                     <Link
-                      to={`/clustering/${run.id}`}
+                      to={`/admin/clustering/${run.id}`}
                       className="font-medium text-indigo-700 dark:text-indigo-300 hover:underline"
                     >
                       {run.name}
